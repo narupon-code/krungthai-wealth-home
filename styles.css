@@ -302,7 +302,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tcard__amt span { font-size: 35px; line-height: 1; }
 .tcard__amt small { font-size: 18px; line-height: 1.2; }
 .tcard__perks { margin-top: 8px; }
-.tcard__perks li { border-top: 1px solid rgba(255, 255, 255, .22); padding: 14px 0; font-size: 18px; line-height: 1.5; }
+.tcard__perks li { border-top: 1px solid rgba(255, 255, 255, .22); padding: 14px 0; font-size: 16px; line-height: 1.5; }
 .tcard__more { margin-top: 16px; font-size: 18px; }
 .tcard__arr { font-size: 21px; display: inline-block; transition: transform .3s var(--ease); }
 .stage:hover .tcard__arr { transform: translateX(6px); }
