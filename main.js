@@ -28,6 +28,14 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -10% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
+  const privilege = $('#privilege'), privBg = privilege && $('.privilege__bg', privilege);
+  if (privilege) {
+    const privIO = new IntersectionObserver(([e]) => {
+      const full = Math.min(0.92, (innerHeight * 0.92) / e.boundingClientRect.height);
+      if (e.intersectionRatio >= full) { privilege.classList.add('in'); privIO.disconnect(); }
+    }, { threshold: [0, 0.25, 0.5, 0.6, 0.7, 0.8, 0.85, 0.92, 1] });
+    privIO.observe(privilege);
+  }
 
   /* ---- elements ---- */
   const nav = $('#nav');
@@ -253,6 +261,15 @@
         const rot = el.dataset.rotate ? ` rotate(${(-d / vh) * parseFloat(el.dataset.rotate)}deg)` : '';
         el.style.transform = `translate3d(0, ${d * s}px, 0)${rot}`;
       });
+    }
+
+    /* privileges: the sky settles from a slow push-in to the full picture by the time the section is fully on screen */
+    if (privBg && !reduce) {
+      const b = privilege.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < vh) {
+        const z = ease(range(vh - b.top, 0, Math.min(b.height, vh)));
+        privBg.style.transform = `scale(${1.16 - 0.16 * z})`;
+      }
     }
 
     /* progress rail */
