@@ -240,9 +240,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tiers { position: relative; padding-top: 80px; overflow-x: clip; }
 .tiers__phoenix { position: absolute; left: calc(50% - 120px); top: -30px; width: 776px; height: 778px; margin-left: -388px; mix-blend-mode: lighten; opacity: .06; pointer-events: none; }
 .tiers__phoenix img { position: absolute; left: 0; top: 8.95%; width: 84.79%; height: 84.68%; opacity: .8; }
-.tiers__opener { position: relative; height: 820px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 260px; }
-.tiers__compass { position: absolute; z-index: 1; left: calc(50% + 40px); top: 239px; width: 360px; height: 451px; margin-left: -180px; margin-top: -80px; pointer-events: none; }
-.tiers__compass img { width: 100%; height: 100%; object-fit: cover; }
+.tiers__opener { position: relative; height: 820px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 300px; } /* title sits 40px higher than the Figma frame (client request) */
+.tiers__compass { position: absolute; z-index: 1; left: calc(50% + 40px); top: 149px; width: 360px; height: 451px; margin-left: -180px; margin-top: -80px; pointer-events: none; }
+.tiers__compass img { width: 100%; height: 100%; object-fit: cover; animation: compass-float 7s ease-in-out infinite; } /* slow idle drift; the wrapper keeps the scroll parallax + rotation */
+@keyframes compass-float { 0%, 100% { translate: 0 -10px; } 50% { translate: 0 10px; } }
 .float { position: absolute; overflow: hidden; opacity: 0; will-change: transform, opacity, filter; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
 .float img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); }
 .float--1 { left: calc(50% + 352px); top: 142.7px; width: 206px; height: 115.94px; }
