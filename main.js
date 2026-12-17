@@ -48,9 +48,9 @@
   const brandItems = $$('.hero__brands li');
   // scroll windows in viewport units
   const heroSteps = [
-    { el: line1, a: 0.35, b: 0.75 },
-    { el: line2, a: 0.7, b: 1.1 },
-    { el: $('.hero__sub'), a: 1.05, b: 1.4 },
+    { el: line1, a: 0.35, b: 0.75, depth: true },
+    { el: line2, a: 0.7, b: 1.1, depth: true },
+    { el: $('.hero__sub'), a: 1.05, b: 1.4, depth: true },
     { el: brandItems[0], a: 1.4, b: 1.7 },
     { el: brandItems[1], a: 1.55, b: 1.8, sep: true },
     { el: brandItems[2], a: 1.6, b: 1.9 },
@@ -141,6 +141,9 @@
   const TIER_AT = [0, 1.75, 2.55]; // Iconic card is up by q 1.25; Precious+ at 1.75; Private Banking at 2.55; pin ends at 3.2
   let desiredTier = 0, syncTier = null;
   const openerTitle = $('.tiers__title');
+  // opener intro, in order: compass rises in -> title -> the 3 photos one by one (top-left, right, bottom)
+  const FLOAT_AT = [[0.1, 0.35], [0, 0.25], [0.2, 0.45]]; // per .float--1/2/3, in s units (see frame)
+  let compIn = 1, titleIn = 1; const floatIn = [1, 1, 1];
 
   let vh = innerHeight, vw = innerWidth, lastY = scrollY, ticking = false;
 
@@ -154,11 +157,12 @@
       const u = y / vh; // scroll measured in viewports
       const lt = reduce ? 1 : ease(range(u, 0, 0.55));
       heroLogo.style.transform = `translate3d(0, ${logoOffset * (1 - lt)}px, 0) scale(${1.4 - 0.4 * lt})`;
-      heroSteps.forEach(({ el, a, b, sep }) => {
+      heroSteps.forEach(({ el, a, b, sep, depth }) => {
         const t = reduce ? 1 : ease(range(u, a, b));
         el.style.opacity = String(sep ? t * 0.5 : t);
         if (!sep) {
-          el.style.transform = `translate3d(0, ${36 * (1 - t)}px, 0)`;
+          // text lines travel forward from deep behind the frame; tier logos still rise
+          el.style.transform = depth ? `scale(${1 - 0.55 * (1 - t)})` : `translate3d(0, ${36 * (1 - t)}px, 0)`;
           el.style.filter = t < 1 ? `blur(${6 * (1 - t)}px)` : '';
         }
       });
@@ -196,15 +200,23 @@
     track.style.transform = `translate3d(${startX + (endX - startX) * t}px, -50%, 0)`;
     track.style.opacity = String(range(p, 0.2, 0.34));
 
-    /* tiers: the 3 photos drift out of the compass (small, blurred, faint → resting spot) as the opener rises */
+    /* tiers opener: compass rises in first, then the title, then the 3 photos drift out of the compass one by one */
     const or = opener.getBoundingClientRect();
     if (or.bottom > -vh && or.top < vh * 2) {
       const d = or.top + or.height / 2 - vh / 2; // same offset the generic parallax uses
-      const e = reduce ? 1 : ease(range((vh / 2 - d) / vh, 0, 0.6)); // done as the title reaches mid-screen
+      const s = reduce ? 1 : (vh / 2 - d) / vh; // 0 = opener centre at the bottom edge, 0.5 = stage pin starts
+      compIn = ease(range(s, -0.35, -0.1)); // all done by ~0.5, where the stage pin takes over
+      titleIn = ease(range(s, -0.15, 0.1));
+      compass.style.opacity = String(compIn);
+      compass.style.filter = compIn < 1 ? `blur(${10 * (1 - compIn)}px)` : '';
+      openerTitle.style.opacity = String(titleIn);
+      openerTitle.style.transform = `translate3d(0, ${40 * (1 - titleIn)}px, 0)`;
+      openerTitle.style.filter = titleIn < 1 ? `blur(${6 * (1 - titleIn)}px)` : '';
       // compass centre (layout position + its own parallax), in opener coordinates
       const cx = compass.offsetLeft + compass.offsetWidth / 2;
       const cy = compass.offsetTop + compass.offsetHeight / 2 + (reduce ? 0 : d * parseFloat(compass.dataset.speed));
-      floats.forEach(el => {
+      floats.forEach((el, i) => {
+        const e = floatIn[i] = ease(range(s, FLOAT_AT[i][0], FLOAT_AT[i][1]));
         const py = reduce ? 0 : d * parseFloat(el.dataset.speed);
         const dx = cx - (el.offsetLeft + el.offsetWidth / 2);
         const dy = cy - (el.offsetTop + el.offsetHeight / 2 + py);
@@ -226,7 +238,10 @@
         float3.style.visibility = started ? 'hidden' : '';
         // the opener (title, compass, other photos) dissolves as the scene grows, so the photo's soft top edge reads cleanly
         const keep = String(1 - range(g, 0, 0.5));
-        [compass, openerTitle, floats[0], floats[1]].forEach(el => { el.style.opacity = keep; });
+        compass.style.opacity = String(keep * compIn);
+        openerTitle.style.opacity = String(keep * titleIn);
+        floats[0].style.opacity = String(keep * range(floatIn[0], 0, 0.6));
+        floats[1].style.opacity = String(keep * range(floatIn[1], 0, 0.6));
         if (started) {
           const f = float3.getBoundingClientRect(); // live rect: the scene takes over exactly where the photo is
           const sx = (f.width + (vw - f.width) * g) / vw;
@@ -242,7 +257,7 @@
         desiredTier = q >= TIER_AT[2] ? 2 : q >= TIER_AT[1] ? 1 : 0;
         if (syncTier) syncTier();
       } else if (pr.top >= vh) { // jumped back above the pin: opener fully visible again
-        [compass, openerTitle].forEach(el => { el.style.opacity = ''; });
+        compass.style.opacity = String(compIn); openerTitle.style.opacity = String(titleIn);
         scene.style.visibility = ''; float3.style.visibility = '';
       }
     } else if (stageStyled) { // left desktop layout: drop the inline motion styles
@@ -259,7 +274,9 @@
         const d = (host.top + host.height / 2 - vh / 2);
         const s = parseFloat(el.dataset.speed);
         const rot = el.dataset.rotate ? ` rotate(${(-d / vh) * parseFloat(el.dataset.rotate)}deg)` : '';
-        el.style.transform = `translate3d(0, ${d * s}px, 0)${rot}`;
+        // the compass also rises and grows into place during the opener intro
+        const intro = el === compass ? ` translate3d(0, ${90 * (1 - compIn)}px, 0) scale(${0.8 + 0.2 * compIn})` : '';
+        el.style.transform = `translate3d(0, ${d * s}px, 0)${intro}${rot}`;
       });
     }
 
