@@ -131,6 +131,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* blurred at quarter size then scaled up: same look as blur(8px) full-size, ~16x less GPU work per video frame */
 .hero__video { position: absolute; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; filter: saturate(.8); }
 .hero__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 55% at 50% 38%, rgba(14,58,81,.75) 0%, rgba(11,39,65,.87) 50%, rgba(9,20,49,.99) 100%); }
+/* frame stage sits in front of the video and its tint, behind the copy */
+.hero__frame { position: absolute; z-index: 1; left: 50%; top: 54%; width: min(86vw, 1500px); height: auto; max-width: none; transform: translate(-50%, -50%); pointer-events: none; }
+@media (max-width: 760px) { .hero__frame { width: 104vw; top: 50%; } }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 112px; width: 100%; will-change: transform, opacity; }
 .hero__head { display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .hero__logo { position: relative; width: 280.17px; height: 101.5px; overflow: hidden; }
