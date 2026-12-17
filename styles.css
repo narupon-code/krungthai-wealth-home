@@ -129,8 +129,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__shade { position: absolute; inset: 0; background: #050c20; opacity: 0; pointer-events: none; }
 /* liquid-glass video, kept faint under a navy veil like the Figma frame */
 /* blurred at quarter size then scaled up: same look as blur(8px) full-size, ~16x less GPU work per video frame */
-.hero__video { position: absolute; left: -2%; top: -2%; width: 26%; height: 26%; object-fit: cover; transform: scale(4); transform-origin: 0 0; filter: blur(2px) saturate(.7); }
-.hero__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 55% at 50% 38%, rgba(14,58,81,.90) 0%, rgba(11,39,65,.95) 50%, rgba(9,20,49,.985) 100%); }
+.hero__video { position: absolute; left: -2%; top: -2%; width: 104%; height: 104%; object-fit: cover; filter: saturate(.8); }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(75% 55% at 50% 38%, rgba(14,58,81,.75) 0%, rgba(11,39,65,.87) 50%, rgba(9,20,49,.99) 100%); }
 .hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 112px; width: 100%; will-change: transform, opacity; }
 .hero__head { display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .hero__logo { position: relative; width: 280.17px; height: 101.5px; overflow: hidden; }
@@ -141,8 +141,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__brands img { height: 42px; object-fit: contain; }
 .hero__brands .sep { align-self: stretch; width: 1px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 50%, rgba(255,255,255,0)); opacity: .5; }
 .hero__scroll { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 13px; letter-spacing: .4em; color: rgba(255, 255, 255, .5); white-space: nowrap; }
-.hero__scroll::after { content: ""; display: block; width: 1px; height: 0; margin: 10px auto 0; background: var(--gold); animation: drip 2.4s var(--ease) infinite; }
-@keyframes drip { 0% { height: 0; opacity: 1; } 70% { height: 28px; opacity: 1; } 100% { height: 28px; opacity: 0; } }
+/* fixed-size track so the label never moves; the gold line draws downward, then its tail runs off the bottom */
+.hero__scroll::after { content: ""; display: block; width: 1px; height: 36px; margin: 10px auto 0; background: linear-gradient(180deg, rgba(201, 179, 126, .35), var(--gold)); clip-path: inset(0 0 100% 0); animation: drip 2.2s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes drip { 0% { clip-path: inset(0 0 100% 0); } 50% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(100% 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .hero__scroll::after { animation: none; clip-path: none; } }
 
 /* scroll-driven intro: logo first, then each line, ending on the 3 tier logos */
 .hero__logo { animation: fadein 1.4s var(--ease) both; will-change: transform; }
