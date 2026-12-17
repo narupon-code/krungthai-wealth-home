@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn-gold:hover { background: #d6c394; box-shadow: 0 8px 24px rgba(201, 179, 126, .28); }
 .btn-gold:hover .arrow-circle { transform: rotate(45deg); }
 .btn-gold--nav { gap: 8px; padding: 6px 8px 6px 19px; font-size: 16px; }
+.btn-gold--plain { height: 45px; padding: 0 22px; } /* nav CTA without the arrow disc: same height, even sides */
 .btn-gold--lg { height: 48px; padding: 0 8px 0 25px; font-size: 18px; }
 
 .link-arrow { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: var(--taupe); white-space: nowrap; }
@@ -424,6 +425,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .nav__pill { gap: 12px; padding-left: 16px; }
   .nav__logo img { width: 104px; height: 29px; }
   .btn-gold--nav { font-size: 14px; padding-left: 14px; }
+  .btn-gold--plain { padding: 0 16px; }
   .hero { padding-top: 140px; }
   .hero__logo { transform: scale(.75); }
   .hero__brands { flex-direction: column; gap: 18px; }
