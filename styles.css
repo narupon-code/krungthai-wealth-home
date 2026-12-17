@@ -298,6 +298,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes kcard-run { to { --kc-a: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .tcard__kcard::after { animation: none; } }
 .tcard__logo { height: 48px; width: auto; max-width: 100%; object-fit: contain; object-position: left; margin-bottom: 8px; }
+.stage[data-tier="2"] .tcard__logo { max-width: 90%; } /* PB wordmark is width-bound: 10% smaller */
 .tcard__amt { display: flex; align-items: flex-end; gap: 8px; height: 35px; }
 .tcard__amt span { font-size: 35px; line-height: 1; }
 .tcard__amt small { font-size: 18px; line-height: 1.2; }
