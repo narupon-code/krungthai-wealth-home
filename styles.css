@@ -409,7 +409,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .stage__inner { position: absolute; inset: 0; will-change: transform; }
   .stage__room { top: 0; height: 100%; }
   .stage__people { top: auto; bottom: -3vh; height: 77vh; }
-  .tcard { top: max(110px, calc(50% - 250px)); opacity: 0; will-change: transform, opacity; }
+  .tcard { top: max(160px, calc(50% - 200px)); opacity: 0; will-change: transform, opacity; }
 }
 @media (max-width: 960px) {
   .nav__link { display: none; }
