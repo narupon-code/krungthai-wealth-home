@@ -286,7 +286,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tcard__kcard img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
 /* gold line running around the card: conic comet masked to a 2px ring */
 .tcard__kcard::after {
-  content: ""; position: absolute; inset: -3px; border-radius: 19px; padding: 2px; pointer-events: none;
+  content: ""; position: absolute; inset: -3px -3px calc(14% - 3px); border-radius: 19px; /* card art ends at 86% of the image; the rest is its drop shadow */ padding: 2px; pointer-events: none;
   background:
     conic-gradient(from var(--kc-a), transparent 0 58%, rgba(201,179,126,.35) 70%, #e2c98c 86%, #fff4d2 91%, transparent 91.5%),
     linear-gradient(rgba(201,179,126,.28), rgba(201,179,126,.28));
