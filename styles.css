@@ -196,6 +196,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .goal__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease); }
 .goal__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(9,20,49,0) 58.5%, rgba(9,20,49,.8) 84.2%, #091431); pointer-events: none; }
 .goal:hover .goal__img { transform: scale(1.1); }
+/* hover: 3D tilt toward the pointer + a light that follows it (vars set in main.js) */
+.goal { position: relative; transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .8s var(--ease), box-shadow .8s var(--ease); }
+.goal.is-tilt { transition: transform .18s ease-out, box-shadow .4s var(--ease); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); }
+.goal.is-tilt .goal__img { transform: scale(1.1) translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0); transition: transform .3s ease-out; }
+.goal__glare { position: absolute; inset: 0; z-index: 1; /* above the dark bottom gradient, below the text row (later in DOM) */ pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
+  background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 240, 214, .34), rgba(255, 228, 180, .12) 38%, transparent 62%);
+  mix-blend-mode: plus-lighter; }
+.goal::before { content: ""; position: absolute; inset: -1px; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #fff1c8, #e2c98c 25%, rgba(201, 179, 126, .3) 55%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.goal.is-tilt .goal__glare, .goal.is-tilt::before { opacity: 1; }
 .arrow-circle--lg img { width: 16px; height: 16px; }
 .goal__row { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 32px; padding: 30px 32px 0; }
 .goal__num { font-size: 20px; color: var(--accent); white-space: nowrap; }

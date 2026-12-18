@@ -125,6 +125,38 @@
     });
   };
   const goals = $$('.goal', track);
+  /* goal cards: 3D tilt + pointer light on hover (mouse/trackpad only) */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    goals.forEach(g => {
+      const card = g.querySelector('.goal__card');
+      const glare = document.createElement('span');
+      glare.className = 'goal__glare'; glare.setAttribute('aria-hidden', 'true');
+      card.querySelector('.goal__img').after(glare);
+      let raf = 0, ev = null;
+      const apply = () => {
+        raf = 0; if (!ev) return;
+        const r = g.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+        const y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        const st = g.style;
+        st.setProperty('--ry', `${((x - 0.5) * 10).toFixed(2)}deg`);
+        st.setProperty('--rx', `${((0.5 - y) * 8).toFixed(2)}deg`);
+        st.setProperty('--px', ((x - 0.5) * 2).toFixed(3));
+        st.setProperty('--py', ((y - 0.5) * 2).toFixed(3));
+        st.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        st.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+        const cr = card.getBoundingClientRect(); // glare lives in the photo, which is inset from the frame
+        st.setProperty('--gx', `${(ev.clientX - cr.left).toFixed(0)}px`);
+        st.setProperty('--gy', `${(ev.clientY - cr.top).toFixed(0)}px`);
+      };
+      g.addEventListener('pointerenter', () => g.classList.add('is-tilt'));
+      g.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(apply); });
+      g.addEventListener('pointerleave', () => {
+        ev = null; g.classList.remove('is-tilt');
+        ['--rx', '--ry', '--px', '--py'].forEach(k => g.style.removeProperty(k));
+      });
+    });
+  }
   const floats = $$('.float');
   const para = $$('[data-speed]').filter(el => !floats.includes(el)); // floats have their own emerge motion
   const opener = $('.tiers__opener');
