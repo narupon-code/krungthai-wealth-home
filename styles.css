@@ -201,7 +201,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .goal.is-tilt { transition: transform .18s ease-out, box-shadow .4s var(--ease); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); }
 .goal.is-tilt .goal__img { transform: scale(1.1) translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0); transition: transform .3s ease-out; }
 .goal__glare { position: absolute; inset: 0; z-index: 1; /* above the dark bottom gradient, below the text row (later in DOM) */ pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
-  background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 240, 214, .34), rgba(255, 228, 180, .12) 38%, transparent 62%);
+  background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(240, 196, 104, .5), rgba(212, 168, 82, .2) 35%, rgba(201, 160, 80, .06) 55%, transparent 68%);
   mix-blend-mode: plus-lighter; }
 .goal::before { content: ""; position: absolute; inset: -1px; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease);
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #fff1c8, #e2c98c 25%, rgba(201, 179, 126, .3) 55%, transparent 75%);
